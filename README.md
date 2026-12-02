@@ -19,6 +19,9 @@ The ScaleNext website, adapted from the AFRIGROW Website 2.0 source. It preserve
 
 The site describes ScaleNext as developing and validating its model. It does not claim the service, matching, or proposed economics are already generally available or proven.
 
+## UI and motion
+shadcn/ui is configured with the project-local Button and Card components in `components/ui`. Sections and key cards reveal as they enter the viewport; users who prefer reduced motion see all content without animation.
+
 ## Local preview
 Requires Node.js. Run `npm install`, then `npm run dev` and open the local URL shown by Next.js.
 
