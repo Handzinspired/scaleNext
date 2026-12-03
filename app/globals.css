@@ -9,9 +9,9 @@
 /* Landscape hero video fills the full hero canvas; the card and copy stay above it. */
 .hero{position:relative;isolation:isolate}
 .hero-video,.hero-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-video{z-index:-2;object-fit:cover;object-position:center}
-.hero-overlay{z-index:-1;background:rgba(245,243,238,.82)}
-.hero-grid{position:relative;z-index:0}
+.hero-video{z-index:0;object-fit:cover;object-position:center}
+.hero-overlay{z-index:1;background:rgba(245,243,238,.55)}
+.hero-grid{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 
 
