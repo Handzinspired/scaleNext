@@ -11,4 +11,13 @@
 
 html.motion-ready [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity 650ms ease,transform 650ms cubic-bezier(.2,.7,.2,1);}
 html.motion-ready [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0);}
+/* Stacked scroll transition: hero pins, the next section slides over it */
+:root{--header-h:88px}
+@media(max-width:620px){:root{--header-h:74px}}
+.stack{position:relative;background:var(--navy)}
+.stack-layer{position:sticky;background:#fff;overflow:hidden;transform-origin:50% 0;will-change:transform;min-height:calc(100vh - var(--header-h));display:flex;flex-direction:column;box-shadow:0 -30px 60px #14243A33}
+.stack-layer:first-child{box-shadow:none}
+.stack-layer-last{position:relative}
+.stack-layer>section{flex:1;display:flex;align-items:center}
+.stack-shade{position:absolute;inset:0;background:var(--navy);pointer-events:none;z-index:2}
 @media(prefers-reduced-motion:reduce){html.motion-ready [data-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
