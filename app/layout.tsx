@@ -9,5 +9,5 @@ export const metadata: Metadata = {
   icons: { icon: "/scalenext-icon.png" }
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ScrollReveal /><Header />{children}<Footer /></body></html>;
+  return <html lang="en"><body><ScrollReveal /><a className="skip-link" href="#main-content">Skip to content</a><Header /><div id="main-content" tabIndex={-1}>{children}</div><Footer /></body></html>;
 }
