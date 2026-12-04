@@ -1,3 +1,16 @@
-import { StackedSections } from "../stacked-sections";
 import TallyForm from "../tally";
-export default function Contact(){return <main><StackedSections><section className="page-hero"><div data-reveal className="container narrow"><span className="eyebrow">CONTACT SCALENEXT</span><h1>Have a question or an idea to explore?</h1><p className="lead">We’d like to hear from you. Use the form below for partnership, institutional, media or general enquiries.</p></div></section><section className="section form-section"><div data-reveal className="container form-layout"><div><h2>Send us a message</h2><p>For business-owner or consultant registration, please use the dedicated forms so we can direct your enquiry appropriately.</p></div><TallyForm id="xVYe8G" title="General Contact Form"/></div></section></StackedSections></main>}
+
+export default function Contact() {
+  return <main className="dark-site dark-subpage">
+    <section className="contact-hero" aria-labelledby="contact-title" data-reveal>
+      <p className="eyebrow">ScaleNext</p>
+      <h1 id="contact-title">Contact</h1>
+    </section>
+    <section className="contact-form-section page-section">
+      <div className="container contact-form-layout">
+        <div data-reveal><h2>Contact form</h2></div>
+        <div className="dark-tally"><TallyForm id="xVYe8G" title="Contact form" purpose="respond to your inquiry and understand partnership or general questions about ScaleNext." /></div>
+      </div>
+    </section>
+  </main>;
+}
