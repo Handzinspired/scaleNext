@@ -15,7 +15,7 @@ export function HeroVideo() {
         return;
       }
       if (!video.hasAttribute("src")) {
-        video.src = "/hero%20video.mp4";
+        video.src = "/hero-guy-typing.mp4";
         video.load();
         void video.play().catch(() => {});
       }
@@ -31,5 +31,5 @@ export function HeroVideo() {
       video.load();
     };
   }, []);
-  return <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} preload="none" />;
+  return <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} preload="none" poster="/business-owner-shop.jpg" />;
 }
