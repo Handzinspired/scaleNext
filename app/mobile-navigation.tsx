@@ -43,7 +43,7 @@ export function MobileNavigation() {
         {links.map(({ href, label, external }) => external
           ? <a key={href} href={href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{label}</a>
           : <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-        <Button asChild className="mobile-nav-cta"><a href="https://tally.so/r/Z9apAy" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>I run a business ↗</a></Button>
+        <Button asChild className="mobile-nav-cta"><a href="https://tally.so/r/Z9apAy" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Share your interest</a></Button>
       </nav>
     </>}
   </div>;
