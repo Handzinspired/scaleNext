@@ -7,8 +7,9 @@ export function HeroVideo() {
     if (!video) return;
     const smallScreen = window.matchMedia("(max-width: 620px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let heroVisible = false;
     const sync = () => {
-      if (smallScreen.matches || reducedMotion.matches) {
+      if (!heroVisible || smallScreen.matches || reducedMotion.matches) {
         video.pause();
         video.removeAttribute("src");
         video.load();
@@ -20,10 +21,21 @@ export function HeroVideo() {
         void video.play().catch(() => {});
       }
     };
-    sync();
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          heroVisible = entry.isIntersecting;
+          sync();
+        }, { threshold: 0.05 })
+      : undefined;
+    if (observer) observer.observe(video);
+    else {
+      heroVisible = true;
+      sync();
+    }
     smallScreen.addEventListener("change", sync);
     reducedMotion.addEventListener("change", sync);
     return () => {
+      observer?.disconnect();
       smallScreen.removeEventListener("change", sync);
       reducedMotion.removeEventListener("change", sync);
       video.pause();
